@@ -10,7 +10,7 @@ plt.style.use("default")
 
 
 def load_geojson(filename, crs):
-    return gpd.read_file(filename, driver="GeoJSON").to_crs(crs)
+    return gpd.read_file(filename).to_crs(crs)
 
 
 def check_file(filename):
@@ -52,7 +52,7 @@ def run():
     create_folder(dirname=par.CASE_FOLDER)
     print(f"Case started on {par.START_DATE}")
 
-    aos = gpd.read_file(par.AOS_FILE, driver="GeoJSON").to_crs(par.WK_CRS)
+    aos = gpd.read_file(par.AOS_FILE).to_crs(par.WK_CRS)
     census, shelters, edges, nodes = pre.run(aos)
 
     save_to_case_folder(aos, "aos")
@@ -68,27 +68,27 @@ def run():
     # if not check_file(par.CENSUS_FILE):
     #     # get census
     #     pass
-    # census = gpd.read_file(par.CENSUS_FILE, driver="GeoJSON").to_crs(par.WK_CRS)
+    # census = gpd.read_file(par.CENSUS_FILE).to_crs(par.WK_CRS)
     # if not check_file(par.SHELTERS_FILE):
     #     # get shelters
     #     pass
-    # shelters = gpd.read_file(par.SHELTERS_FILE, driver="GeoJSON").to_crs(par.WK_CRS)
+    # shelters = gpd.read_file(par.SHELTERS_FILE).to_crs(par.WK_CRS)
     # if not check_file(par.MESH_FILE):
     #     # get mesh
     #     pass
-    # mesh = gpd.read_file(par.MESH_FILE, driver="GeoJSON").to_crs(par.WK_CRS)
+    # mesh = gpd.read_file(par.MESH_FILE).to_crs(par.WK_CRS)
     # if not check_file(par.TOWN_FILE):
     #     # get town
     #     pass
-    # town = gpd.read_file(par.TOWN_FILE, driver="GeoJSON").to_crs(par.WK_CRS)
+    # town = gpd.read_file(par.TOWN_FILE).to_crs(par.WK_CRS)
     # if not check_file(par.EDGES_FILE):
     #     # get edges
     #     pass
-    # edges = gpd.read_file(par.EDGES_FILE, driver="GeoJSON").to_crs(par.WK_CRS)
+    # edges = gpd.read_file(par.EDGES_FILE).to_crs(par.WK_CRS)
     # if not check_file(par.NODES_FILE):
     #     # get nodes
     #     pass
-    # nodes = gpd.read_file(par.NODES_FILE, driver="GeoJSON").to_crs(par.WK_CRS)
+    # nodes = gpd.read_file(par.NODES_FILE).to_crs(par.WK_CRS)
 
     # if par.CLIP_TO_AOS_BOOL:
     #     census = census.clip(aos)
