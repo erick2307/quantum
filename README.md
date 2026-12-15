@@ -34,7 +34,7 @@ quantum
 ---
 1. Create a `conda` environment as `conda create --name quantum`  
 2. Activate the new environment as `conda activate quantum`  
-3. Install `gdal` from `conda` as `conda install -c conda-forge gdal`  
+3. Install `gdal` from `conda` as `conda install -c conda-forge gdal=3.13.3` (it must match the `GDAL` version pinned in `requirements.txt`)  
 4. Install `requirements.txt` with `pip` as `pip install -r requirements.txt`  
 
 ## **HOW TO USE IT**

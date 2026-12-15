@@ -34,11 +34,9 @@ def createGraph(
 ):
     # Degree 1.0 = 111km. 2.22km x 4.44km square.
     # Obtain the roadmap data from OpenStreetMap by using OSMNX
+    # OSMnx >= 2.0 takes bbox as (left, bottom, right, top) = (west, south, east, north)
     G = ox.graph_from_bbox(
-        area["north"],
-        area["south"],
-        area["east"],
-        area["west"],
+        (area["west"], area["south"], area["east"], area["north"]),
         network_type=ntype,
         simplify=True,
     )
